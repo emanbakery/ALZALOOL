@@ -1,0 +1,527 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL ZALOOL - Brand Playbook</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & ReactDOM CDNs -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <!-- Babel standalone for running JSX in-browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        /* Fade-in and animation utilities */
+        .animate-fadeIn {
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Style range inputs smoothly */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #C5A059;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(197,160,89,0.5);
+        }
+    </style>
+</head>
+<body class="bg-[#0F0F0E] text-[#E5E1DA] font-sans selection:bg-[#C5A059] selection:text-black min-h-screen relative overflow-x-hidden">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Custom Elegant SVGs & Icons
+        const GoldenCrownIcon = () => (
+            <svg className="w-8 h-8 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 3L16 9L22 6L19 15H5L2 6L8 9L12 3Z" fill="url(#goldGradient)" />
+                <defs>
+                    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#AA7C11" />
+                        <stop offset="50%" stopColor="#F1C40F" />
+                        <stop offset="100%" stopColor="#F9D976" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        );
+
+        const PlayIcon = () => (
+            <svg className="w-5 h-5 text-[#C5A059]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+            </svg>
+        );
+
+        function App() {
+            // Navigation State
+            const [activeTab, setActiveTab] = useState('brand'); 
+            
+            // Custom interactive states
+            const [selectedUsername, setSelectedUsername] = useState('@alzalool.sa');
+            const [selectedBio, setSelectedBio] = useState('bio1');
+            const [currentSavings, setCurrentSavings] = useState(5000);
+            const [perfumeSprayed, setPerfumeSprayed] = useState(false);
+            const [boxOpen, setBoxOpen] = useState(false);
+            const [ribbonUntied, setRibbonUntied] = useState(false);
+            const [copiedKeyword, setCopiedKeyword] = useState('');
+            const [selectedAbaya, setSelectedAbaya] = useState(1);
+            const [scentedParticles, setScentedParticles] = useState([]);
+
+            // Checklists state
+            const [checkedSteps, setCheckedSteps] = useState({
+                step1: true, step2: false, step3: false, step4: false,
+                smartPlan1: false, smartPlan2: false, smartPlan3: false
+            });
+
+            const toggleStep = (stepKey) => {
+                setCheckedSteps(prev => ({ ...prev, [stepKey]: !prev[stepKey] }));
+            };
+
+            // Spray perfume handler
+            const handleSprayPerfume = () => {
+                setPerfumeSprayed(true);
+                const newParticles = Array.from({ length: 12 }).map((_, i) => ({
+                    id: Date.now() + i,
+                    left: Math.random() * 80 + 10,
+                    top: Math.random() * 50 + 20,
+                    delay: i * 0.1,
+                    scale: Math.random() * 1.5 + 0.5
+                }));
+                setScentedParticles(newParticles);
+                
+                setTimeout(() => {
+                    setPerfumeSprayed(false);
+                    setScentedParticles([]);
+                }, 2500);
+            };
+
+            // Copy to clipboard fallback helper
+            const handleCopyText = (text) => {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    setCopiedKeyword(text);
+                    setTimeout(() => setCopiedKeyword(''), 2000);
+                } catch (err) {
+                    console.error("Unable to copy", err);
+                }
+                document.body.removeChild(textArea);
+            };
+
+            return (
+                <div className="min-h-screen bg-[#0F0F0E] text-[#E5E1DA]">
+                    {/* Background glows */}
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(197,160,89,0.08),transparent_50%)] pointer-events-none" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(197,160,89,0.04),transparent_40%)] pointer-events-none" />
+
+                    {/* TOP DECORATIVE BANNER */}
+                    <div className="bg-[#1C1B19] border-b border-[#2C2A26] py-2 px-4 text-center text-xs tracking-[0.25em] text-[#C5A059] uppercase relative z-10">
+                        ✨ Global Launch Strategy — Kerala to Jeddah Dream ✨
+                    </div>
+
+                    {/* LUXURY NAVIGATION */}
+                    <header className="sticky top-0 z-30 bg-[#0F0F0E]/95 backdrop-blur-md border-b border-[#23211E] px-4 py-4 md:px-8">
+                        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+                            <div className="flex items-center gap-3">
+                                <GoldenCrownIcon />
+                                <div>
+                                    <h1 className="text-xl md:text-2xl font-serif tracking-[0.15em] text-white font-semibold">
+                                        AL ZALOOL <span className="text-[#C5A059] font-light font-sans text-sm tracking-widest block md:inline md:ml-2">ABAYA</span>
+                                    </h1>
+                                    <p className="text-[10px] text-stone-500 tracking-wider uppercase font-sans">Luxury • Modest • Modern</p>
+                                </div>
+                            </div>
+
+                            <nav className="flex flex-wrap justify-center gap-1 bg-[#161513] p-1 rounded-full border border-[#262421]">
+                                {[
+                                    { id: 'brand', label: 'Brand Story' },
+                                    { id: 'roadmap', label: '11-Step Plan' },
+                                    { id: 'instagram', label: 'Instagram Studio' },
+                                    { id: 'collection', label: 'The Collection' },
+                                    { id: 'unboxing', label: 'Unboxing Experience' },
+                                ].map((tab) => (
+                                    <button
+                                        key={tab.id}
+                                        onClick={() => setActiveTab(tab.id)}
+                                        className={`px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition-all duration-300 ${
+                                            activeTab === tab.id
+                                                ? 'bg-[#C5A059] text-black shadow-[0_4px_20px_rgba(197,160,89,0.35)] font-semibold'
+                                                : 'text-stone-400 hover:text-white hover:bg-white/5'
+                                        }`}
+                                    >
+                                        {tab.label}
+                                    </button>
+                                ))}
+                            </nav>
+                        </div>
+                    </header>
+
+                    {/* MAIN INTERFACE CONTAINER */}
+                    <main className="max-w-7xl mx-auto px-4 py-8 md:px-8 relative z-10">
+
+                        {/* TAB 1: BRAND STORY */}
+                        {activeTab === 'brand' && (
+                            <div className="space-y-8 animate-fadeIn">
+                                <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1C1B19] to-[#121110] border border-[#2D2A26] p-8 md:p-12 text-center shadow-xl">
+                                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-[1px] bg-gradient-to-r from-transparent via-[#C5A059] to-transparent" />
+                                    <p className="text-[#C5A059] text-xs uppercase tracking-[0.3em] font-medium mb-4">The Vision</p>
+                                    <h2 className="text-2xl md:text-4xl lg:text-5xl font-serif text-white leading-relaxed italic max-w-4xl mx-auto font-light">
+                                        “Woman entrepreneur from Kerala building a Saudi luxury Abaya brand.”
+                                    </h2>
+                                    <div className="mt-8 flex items-center justify-center gap-2">
+                                        <span className="h-[1px] w-8 bg-stone-700"></span>
+                                        <span className="font-serif tracking-widest text-stone-300 uppercase font-medium text-sm md:text-base">Sinu Shafeeq</span>
+                                        <span className="h-[1px] w-8 bg-stone-700"></span>
+                                    </div>
+                                </div>
+
+                                {/* Pillars */}
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div className="bg-[#151412] border border-[#23211E] rounded-2xl p-6 transition hover:border-[#C5A059]/30">
+                                        <div className="w-10 h-10 rounded-full bg-[#1F1D1A] flex items-center justify-center mb-4 text-[#C5A059]">✨</div>
+                                        <h3 className="text-lg font-serif text-white mb-2">Heritage Meets Luxury</h3>
+                                        <p className="text-sm text-stone-400 leading-relaxed">
+                                            Bridging traditional Malabar entrepreneurship values with Jeddah's fast-evolving luxury fashion demands. High-end fabrics curated meticulously.
+                                        </p>
+                                    </div>
+                                    <div className="bg-[#151412] border border-[#23211E] rounded-2xl p-6 transition hover:border-[#C5A059]/30">
+                                        <div className="w-10 h-10 rounded-full bg-[#1F1D1A] flex items-center justify-center mb-4 text-[#C5A059]">🐪</div>
+                                        <h3 className="text-lg font-serif text-white mb-2">Saudi Inspired Style</h3>
+                                        <p className="text-sm text-stone-400 leading-relaxed">
+                                            Deep immersion into Saudi local style palettes — minimal, majestic, loose-fitting structures designed directly with premium Middle Eastern aesthetics.
+                                        </p>
+                                    </div>
+                                    <div className="bg-[#151412] border border-[#23211E] rounded-2xl p-6 transition hover:border-[#C5A059]/30">
+                                        <div className="w-10 h-10 rounded-full bg-[#1F1D1A] flex items-center justify-center mb-4 text-[#C5A059]">📦</div>
+                                        <h3 className="text-lg font-serif text-white mb-2">Worldwide Delivery</h3>
+                                        <p className="text-sm text-stone-400 leading-relaxed">
+                                            Operating with a low-inventory, high-speed online dropshipping model out of Jeddah to reach discerning clienteles locally and internationally.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* Smart Savings Calculator */}
+                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-4">
+                                    <div className="bg-[#151412] border border-[#2D2A26] rounded-2xl p-6 flex flex-col justify-between">
+                                        <div>
+                                            <div className="flex justify-between items-start mb-4">
+                                                <div>
+                                                    <span className="text-xs uppercase tracking-[0.2em] text-[#C5A059]">Step 6 • Savings Plan</span>
+                                                    <h3 className="text-2xl font-serif text-white mt-1">Initial Launch Capital</h3>
+                                                </div>
+                                                <span className="text-xs font-mono bg-[#2A2621] text-[#C5A059] px-2.5 py-1 rounded">Target: 15k - 25k SAR</span>
+                                            </div>
+                                            <p className="text-sm text-stone-400 mb-6">
+                                                A steady financial target is paramount to start strong. Set your current savings to see your projection milestones.
+                                            </p>
+                                            <div className="space-y-4">
+                                                <div>
+                                                    <div className="flex justify-between text-xs text-stone-400 mb-1">
+                                                        <span>Current Capital Status</span>
+                                                        <span className="text-[#C5A059] font-mono">{currentSavings.toLocaleString()} SAR</span>
+                                                    </div>
+                                                    <input 
+                                                        type="range" min="1000" max="25000" step="1000" value={currentSavings}
+                                                        onChange={(e) => setCurrentSavings(Number(e.target.value))}
+                                                        className="w-full h-1 bg-[#2C2925] rounded-lg appearance-none cursor-pointer accent-[#C5A059]"
+                                                    />
+                                                </div>
+                                                <div className="bg-[#1C1B19] rounded-xl p-4 border border-[#2A2824] space-y-2">
+                                                    <div className="flex justify-between text-xs font-bold">
+                                                        <span className="text-stone-400">Launch Feasibility:</span>
+                                                        <span className={currentSavings < 5000 ? 'text-rose-400' : currentSavings < 15000 ? 'text-amber-400' : 'text-emerald-400'}>
+                                                            {currentSavings < 5000 ? 'Minimum Pilot Run' : currentSavings < 15000 ? 'Feasible Starter Stock' : 'Premium Luxury Rollout'}
+                                                        </span>
+                                                    </div>
+                                                    <div className="text-[11px] text-stone-500">
+                                                        {currentSavings < 5000 
+                                                          ? "💡 Perfect for Phase 1 (10-20 pieces) to test client responses safely online." 
+                                                          : currentSavings < 15000 
+                                                            ? "💡 Great status to import multiple custom designs and premium packaging." 
+                                                            : "💡 Full potential reached! You can easily afford tailored magnetic boxes, gold foil prints, and bulk luxury materials."}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="bg-gradient-to-br from-[#1C1B19] to-[#151412] border border-[#2D2A26] rounded-2xl p-6 flex flex-col justify-between">
+                                        <div>
+                                            <span className="text-xs uppercase tracking-[0.2em] text-[#C5A059]">Financial Progress</span>
+                                            <div className="mt-4 flex items-baseline gap-2">
+                                                <span className="text-5xl font-mono text-white font-light">{Math.round((currentSavings / 25000) * 100)}%</span>
+                                                <span className="text-xs text-stone-500 uppercase">of Maximum Goal</span>
+                                            </div>
+                                            <div className="w-full bg-[#2A2824] h-2 rounded-full overflow-hidden mt-6">
+                                                <div className="bg-gradient-to-r from-[#AA7C11] via-[#C5A059] to-[#F9D976] h-full transition-all duration-500" style={{ width: `${Math.min((currentSavings / 25000) * 100, 100)}%` }} />
+                                            </div>
+                                            <div className="grid grid-cols-2 gap-4 mt-8">
+                                                <div className="bg-[#121110] p-3 rounded-xl border border-[#262421]">
+                                                    <div className="text-[10px] text-stone-500 uppercase">Estimated Stock (Abayas)</div>
+                                                    <div className="text-lg font-mono text-white font-semibold mt-1">
+                                                        {Math.floor(currentSavings / 250)} - {Math.floor(currentSavings / 150)} pcs
+                                                    </div>
+                                                </div>
+                                                <div className="bg-[#121110] p-3 rounded-xl border border-[#262421]">
+                                                    <div className="text-[10px] text-stone-500 uppercase">Marketing Allocation</div>
+                                                    <div className="text-lg font-mono text-[#C5A059] font-semibold mt-1">
+                                                        {Math.floor(currentSavings * 0.15).toLocaleString()} SAR
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB 2: ROADMAP */}
+                        {activeTab === 'roadmap' && (
+                            <div className="space-y-12 animate-fadeIn">
+                                <div className="text-center max-w-xl mx-auto">
+                                    <span className="text-xs uppercase tracking-[0.3em] text-[#C5A059] font-medium">Chronological Milestones</span>
+                                    <h2 className="text-3xl font-serif text-white mt-2">The Brand Blueprint</h2>
+                                </div>
+
+                                <div className="relative pl-6 md:pl-10 space-y-12 before:absolute before:left-2.5 md:before:left-5 before:top-2 before:bottom-2 before:w-[1px] before:bg-gradient-to-b before:from-[#C5A059] before:via-stone-700 before:to-transparent">
+                                    {/* Phase 1 */}
+                                    <div className="relative">
+                                        <span className="absolute -left-6 md:-left-10 top-0.5 w-5 h-5 md:w-6 md:h-6 rounded-full bg-black border-2 border-[#C5A059] flex items-center justify-center text-[10px] text-[#C5A059] font-bold z-10">I</span>
+                                        <div className="bg-[#151412] border border-[#262421] p-6 rounded-2xl">
+                                            <span className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059] font-bold">Phase 1</span>
+                                            <h3 className="text-xl font-serif text-white mt-1">Concept Exploration & Sourcing</h3>
+                                            <div className="mt-6 space-y-4">
+                                                <div className="flex gap-4 items-start p-3 bg-[#1C1B19] rounded-xl border border-[#2D2A26]">
+                                                    <input type="checkbox" checked={checkedSteps.step1} onChange={() => toggleStep('step1')} className="mt-1 accent-[#C5A059] w-4 h-4 rounded" />
+                                                    <div>
+                                                        <h4 className="text-sm font-semibold text-white">Step 1: Clarify the Plan</h4>
+                                                        <p className="text-xs text-stone-400 mt-1">Adopt the Online boutique + Small stock model to minimize overhead risk and stay nimble.</p>
+                                                    </div>
+                                                </div>
+                                                <div className="flex gap-4 items-start p-3 bg-[#1C1B19] rounded-xl border border-[#2D2A26]">
+                                                    <input type="checkbox" checked={checkedSteps.step2} onChange={() => toggleStep('step2')} className="mt-1 accent-[#C5A059] w-4 h-4 rounded" />
+                                                    <div>
+                                                        <h4 className="text-sm font-semibold text-white">Step 2: Brand Channel Setup</h4>
+                                                        <p className="text-xs text-stone-400 mt-1">Initiate premium channels: Instagram Boutique profile, TikTok for trends, and WhatsApp Business.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Phase 2 */}
+                                    <div className="relative">
+                                        <span className="absolute -left-6 md:-left-10 top-0.5 w-5 h-5 md:w-6 md:h-6 rounded-full bg-black border-2 border-stone-600 flex items-center justify-center text-[10px] text-stone-500 font-bold z-10">II</span>
+                                        <div className="bg-[#151412] border border-[#262421] p-6 rounded-2xl">
+                                            <span className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059] font-bold">Phase 2</span>
+                                            <h3 className="text-xl font-serif text-white mt-1">Jeddah Ground Sourcing Intelligence</h3>
+                                            <div className="mt-4 p-4 bg-[#1C1B19] rounded-xl border border-[#2D2A26] space-y-3">
+                                                <label className="flex items-center gap-3 text-xs text-stone-300 cursor-pointer">
+                                                    <input type="checkbox" checked={checkedSteps.smartPlan1} onChange={() => toggleStep('smartPlan1')} className="accent-[#C5A059]" />
+                                                    <span>Visit Jeddah & local prominent Abaya markets (വിസിറ്റ് ചെയ്യാം)</span>
+                                                </label>
+                                                <label className="flex items-center gap-3 text-xs text-stone-300 cursor-pointer">
+                                                    <input type="checkbox" checked={checkedSteps.smartPlan2} onChange={() => toggleStep('smartPlan2')} className="accent-[#C5A059]" />
+                                                    <span>Note and audit wholesale Abaya rates precisely to protect margins</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB 3: INSTAGRAM STUDIO */}
+                        {activeTab === 'instagram' && (
+                            <div className="space-y-8 animate-fadeIn">
+                                <div className="text-center max-w-xl mx-auto">
+                                    <span className="text-xs uppercase tracking-[0.3em] text-[#C5A059] font-medium">Visual Identity Studio</span>
+                                    <h2 className="text-3xl font-serif text-white mt-2">Digital Facade Creator</h2>
+                                </div>
+
+                                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                                    <div className="lg:col-span-5 bg-[#151412] border border-[#2D2A26] p-6 rounded-2xl space-y-6">
+                                        <div>
+                                            <h3 className="text-lg font-serif text-white mb-3">1. Select Username</h3>
+                                            <div className="space-y-2">
+                                                {['@alzalool.abaya', '@alzaloolboutique', '@alzaloolofficial', '@alzalool.sa'].map(handle => (
+                                                    <button 
+                                                        key={handle} onClick={() => setSelectedUsername(handle)}
+                                                        className={`w-full flex justify-between p-3 rounded-xl text-left border text-xs transition-all ${selectedUsername === handle ? 'bg-[#C5A059]/10 border-[#C5A059] text-white' : 'bg-[#1C1B19] border-[#2A2824] text-stone-400'}`}
+                                                    >
+                                                        <span className="font-mono">{handle}</span>
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <h3 className="text-lg font-serif text-white mb-3">2. Choose Bio Concept</h3>
+                                            <div className="space-y-2">
+                                                <button onClick={() => setSelectedBio('bio1')} className={`w-full p-3 rounded-xl text-left border text-xs transition-all ${selectedBio === 'bio1' ? 'bg-[#C5A059]/10 border-[#C5A059] text-white' : 'bg-[#1C1B19] border-[#2A2824] text-stone-400'}`}>
+                                                    <span className="font-semibold text-[#C5A059] block mb-1">Concept 1</span>
+                                                    🖤 Luxury Abaya Boutique • ✨ Elegant Saudi Style • 📍 Soon in Jeddah
+                                                </button>
+                                                <button onClick={() => setSelectedBio('bio2')} className={`w-full p-3 rounded-xl text-left border text-xs transition-all ${selectedBio === 'bio2' ? 'bg-[#C5A059]/10 border-[#C5A059] text-white' : 'bg-[#1C1B19] border-[#2A2824] text-stone-400'}`}>
+                                                    <span className="font-semibold text-[#C5A059] block mb-1">Concept 2</span>
+                                                    Modest • Fashion • Luxury Feel • Premium Abayas & Hijabs 🖤
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Phone Mockup */}
+                                    <div className="lg:col-span-7 flex justify-center">
+                                        <div className="relative w-full max-w-[320px] aspect-[9/19] bg-[#000] border-[8px] border-[#1C1B19] rounded-[40px] shadow-2xl flex flex-col p-4 text-white">
+                                            <div className="absolute top-2 left-1/2 -translate-x-1/2 w-28 h-4 bg-black rounded-full z-20" />
+                                            <div className="flex justify-between items-center py-2 border-b border-stone-900 mt-4 text-xs">
+                                                <span className="font-semibold">← Al Zalool Studio</span>
+                                            </div>
+
+                                            <div className="flex items-center gap-4 mt-4">
+                                                <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#8134AF] via-[#DD2A7B] to-[#F58529] p-[2px]">
+                                                    <div className="w-full h-full rounded-full bg-black flex items-center justify-center border-2 border-black">
+                                                        <span className="font-serif text-[#C5A059] text-xl font-bold">AZ</span>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <h4 className="font-serif font-semibold text-sm">{selectedUsername}</h4>
+                                                    <p className="text-[10px] text-stone-500">Luxury Abaya Boutique</p>
+                                                </div>
+                                            </div>
+
+                                            <div className="mt-4 space-y-2 text-[11px] flex-1">
+                                                <h5 className="font-bold">AL ZALOOL ABAYA</h5>
+                                                <p className="text-stone-300 leading-relaxed whitespace-pre-line">
+                                                    {selectedBio === 'bio1' ? '🖤 Luxury Abaya Boutique\n✨ Elegant Saudi Style\n📍 Soon in Jeddah' : 'Modest • Fashion • Luxury Feel\nPremium Abayas & Hijabs 🖤'}
+                                                </p>
+                                            </div>
+
+                                            <div className="grid grid-cols-3 gap-1 bg-stone-950 p-2 mt-4 rounded-xl">
+                                                <div className="aspect-square bg-[#1C1B19] rounded flex flex-col items-center justify-center text-[10px] text-stone-500 font-serif">Royal Black</div>
+                                                <div className="aspect-square bg-[#1C1B19] rounded flex flex-col items-center justify-center text-[10px] text-stone-500 font-serif">Dubai Open</div>
+                                                <div className="aspect-square bg-[#1C1B19] rounded flex flex-col items-center justify-center text-[10px] text-stone-500 font-serif">Butterfly</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB 4: THE COLLECTION */}
+                        {activeTab === 'collection' && (
+                            <div className="space-y-12 animate-fadeIn">
+                                <div className="text-center max-w-xl mx-auto">
+                                    <span className="text-xs uppercase tracking-[0.3em] text-[#C5A059] font-medium">Signature Lineup</span>
+                                    <h2 className="text-3xl font-serif text-white mt-2">The Launch Collection</h2>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+                                    {[
+                                        { id: 1, title: 'Royal Black', spec: 'Plain Black with complex gold sleeve stitch embroidery work.', fabric: 'Premium Nada Fabric' },
+                                        { id: 2, title: 'Dubai Open Style', spec: 'Front open styled with standard adjustable premium tie-belt.', fabric: 'Breathable Nidha Fabric' },
+                                        { id: 3, title: 'Butterfly Abaya', spec: 'Comfortable draping designed with loose luxury fitting cuts.', fabric: 'Heavy Saudi Crepe' },
+                                        { id: 4, title: 'Beige Nude Collection', spec: 'Soft minimal colors made from top Korean premium fabric.', fabric: 'Soft Korean Fabric' },
+                                        { id: 5, title: 'Bridal White Abaya', spec: 'Exclusive wedding range featuring premium luxury pearl detailing.', fabric: 'Pearl Silk Satin' }
+                                    ].map(abaya => (
+                                        <div key={abaya.id} className="p-6 bg-[#151412] border border-[#2A2824] rounded-2xl hover:border-[#C5A059] transition-all">
+                                            <span className="text-xs font-mono text-[#C5A059]">0{abaya.id}</span>
+                                            <h4 className="text-lg font-serif text-white mt-4 font-semibold">{abaya.title}</h4>
+                                            <p className="text-xs text-[#C5A059] mt-1 font-sans">{abaya.fabric}</p>
+                                            <p className="text-xs text-stone-400 mt-3 leading-relaxed">{abaya.spec}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB 5: UNBOXING */}
+                        {activeTab === 'unboxing' && (
+                            <div className="space-y-8 animate-fadeIn">
+                                <div className="text-center max-w-xl mx-auto">
+                                    <span className="text-xs uppercase tracking-[0.3em] text-[#C5A059] font-medium">Interactive Prototype</span>
+                                    <h2 className="text-3xl font-serif text-white mt-2">Premium Unboxing Simulator</h2>
+                                </div>
+
+                                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                                    <div className="lg:col-span-7 flex flex-col items-center justify-center p-8 bg-[#151412] border border-[#2D2A26] rounded-3xl relative min-h-[360px] overflow-hidden">
+                                        {scentedParticles.map(p => (
+                                            <div key={p.id} className="absolute w-2.5 h-2.5 rounded-full bg-yellow-400/20 pointer-events-none animate-ping" style={{ left: `${p.left}%`, top: `${p.top}%`, transition: 'all 2s ease' }} />
+                                        ))}
+
+                                        <div className={`w-56 h-56 bg-[#121110] border border-stone-800 rounded-xl transition-all p-6 flex flex-col justify-between ${boxOpen ? 'border-[#C5A059] bg-[#161513] scale-105' : ''}`}>
+                                            {!ribbonUntied && (
+                                                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-8 bg-[#AA7C11] z-10 flex items-center justify-center text-[9px] text-white tracking-widest uppercase font-semibold">
+                                                    Al Zalool Gold Satin Ribbon
+                                                </div>
+                                            )}
+                                            <div className="text-center">
+                                                <span className="text-[9px] text-[#C5A059] uppercase tracking-widest block">Saudi Luxury Packaging</span>
+                                                <h4 className="text-lg font-serif text-white tracking-widest mt-1">AL ZALOOL</h4>
+                                            </div>
+                                            <div className="text-center flex-1 flex items-center justify-center text-xs text-stone-400">
+                                                {boxOpen ? "✨ Box Opened: Signature Luxury Abaya Nested Inside" : "📦 Package Closed"}
+                                            </div>
+                                        </div>
+
+                                        {perfumeSprayed && (
+                                            <div className="absolute bottom-4 bg-[#C5A059] text-black text-xs px-4 py-2 rounded-full tracking-wider uppercase font-semibold animate-bounce">
+                                                🌬️ Oud Wood Scent Sprayed Inside!
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div className="lg:col-span-5 space-y-4">
+                                        <button onClick={() => { setRibbonUntied(!ribbonUntied); if (ribbonUntied) setBoxOpen(false); }} className="w-full p-4 bg-[#1C1B19] border border-[#2D2A26] rounded-xl text-left text-sm flex justify-between items-center hover:border-stone-700">
+                                            <span>1. Untie Satin Ribbon</span>
+                                            <span className="text-xs text-[#C5A059]">{ribbonUntied ? 'Untied ✓' : 'Click to Untie'}</span>
+                                        </button>
+
+                                        <button onClick={() => setBoxOpen(!boxOpen)} disabled={!ribbonUntied} className={`w-full p-4 bg-[#1C1B19] border border-[#2D2A26] rounded-xl text-left text-sm flex justify-between items-center ${!ribbonUntied ? 'opacity-50 cursor-not-allowed' : 'hover:border-stone-700'}`}>
+                                            <span>2. Lift Magnetic Box Lid</span>
+                                            <span className="text-xs text-[#C5A059]">{boxOpen ? 'Opened ✓' : 'Click to Open'}</span>
+                                        </button>
+
+                                        <button onClick={handleSprayPerfume} className="w-full p-4 bg-[#1C1B19] border border-[#2D2A26] rounded-xl text-left text-sm flex justify-between items-center hover:border-[#C5A059]">
+                                            <span>3. Spray Arabic Oud Scent</span>
+                                            <span className="text-xs text-[#C5A059]">Spray Mist 💨</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                    </main>
+
+                    {/* BRAND FOOTER */}
+                    <footer className="bg-[#151412] border-t border-[#23211E] py-12 px-4 mt-16 text-center">
+                        <div className="max-w-7xl mx-auto space-y-4">
+                            <span className="font-serif tracking-[0.3em] text-[#C5A059] text-sm uppercase block">Al Zalool Abaya</span>
+                            <p className="text-xs text-stone-500 max-w-md mx-auto">Envisioned by Sinu Shafeeq. Curated luxury designs, premium fabrics, and elegant Saudi style guides.</p>
+                            <p className="text-[9px] text-stone-600 font-mono tracking-widest">© 2026 Al Zalool Abaya — Jeddah, Saudi Arabia</p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
+
+```
